@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anton Yurash - entrepreneur, engineer, researcher</title>
+<meta name="google-site-verification" content="qc5LKtfcnK1QRGjsS7YzvvKKMy72ghZc5LMfbvcMTTw">
+<title>Anton Yurash (Антон Юраш) - entrepreneur, engineer, researcher</title>
 <meta name="description" content="Anton Yurash (Антон Юраш) - Kyiv-based entrepreneur and engineer. Founder and CEO of Momentum Squads, founder of retreefy, co-founder and CTO of Felen.io, PhD researcher building a control system for an active trailer.">
 <meta name="author" content="Anton Yurash">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://yourash.github.io/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Anton Yurash - entrepreneur, engineer, researcher">
+<meta property="og:title" content="Anton Yurash (Антон Юраш) - entrepreneur, engineer, researcher">
 <meta property="og:description" content="Founder and CEO of Momentum Squads, founder of retreefy, co-founder and CTO of Felen.io, PhD researcher in active trailer control. Kyiv, Ukraine.">
 <meta property="og:url" content="https://yourash.github.io/">
 <meta property="og:image" content="https://yourash.github.io/img/anton.jpg">
@@ -31,6 +32,8 @@
   "knowsAbout": ["Company building", "B2B sales", "Team management", "Product management", "Software architecture", "SaaS", "Artificial intelligence", "Computer vision", "Embedded systems", "Real-time control systems", "Agricultural engineering"],
   "sameAs": [
     "https://www.linkedin.com/in/anton-yurash-5399a8123/",
+    "https://scholar.google.com/citations?user=87k3S1cAAAAJ",
+    "https://dou.ua/users/anton-yurash/",
     "https://t.me/YouRASH",
     "https://t.me/yourash_channel",
     "https://www.instagram.com/anton_yurash",
@@ -866,7 +869,7 @@
   function setLang(lang, save) {
     root.dataset.lang = lang; root.lang = lang;
     langButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
-    document.title = lang === 'uk' ? 'Антон Юраш - підприємець, інженер, дослідник' : 'Anton Yurash - entrepreneur, engineer, researcher';
+    document.title = lang === 'uk' ? 'Антон Юраш - підприємець, інженер, дослідник' : 'Anton Yurash (Антон Юраш) - entrepreneur, engineer, researcher';
     if (save) { try { localStorage.setItem('lang', lang); } catch (e) {} }
     movePill();
     if (window.__field) window.__field();
