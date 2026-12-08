@@ -9,7 +9,11 @@
 <meta name="author" content="Anton Yurash">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://yourash.github.io/">
+<link rel="alternate" hreflang="en" href="https://yourash.github.io/">
+<link rel="alternate" hreflang="uk" href="https://yourash.github.io/uk/">
+<link rel="alternate" hreflang="x-default" href="https://yourash.github.io/">
 <meta property="og:type" content="profile">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Anton Yurash (Антон Юраш) - entrepreneur, engineer, researcher">
 <meta property="og:description" content="Founder and CEO of Momentum Squads, founder of retreefy, co-founder and CTO of Felen.io, PhD researcher in active trailer control. Kyiv, Ukraine.">
 <meta property="og:url" content="https://yourash.github.io/">
@@ -45,16 +49,14 @@
 </script>
 
 <script>
-  // Before first paint: JS flag, theme (browser theme unless switched in this tab), language.
+  // Before first paint: JS flag and theme (browser theme unless switched in this tab).
   (function () {
     var r = document.documentElement;
     r.classList.add('js');
-    var t = null, l = null;
-    try { t = sessionStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+    var t = null;
+    try { t = sessionStorage.getItem('theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     r.dataset.theme = t;
-    l = l || (/^(uk|ru)/i.test(navigator.language || '') ? 'uk' : 'en');
-    r.dataset.lang = l; r.lang = l;
   })();
 </script>
 
@@ -117,8 +119,9 @@
   }
   .tools { display: flex; gap: 8px; flex: none; }
   .seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .seg button, .theme { font: 500 12px var(--mono); background: none; border: 0; padding: 6px 10px; cursor: pointer; color: var(--muted); }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .seg a, .theme { font: 500 12px var(--mono); background: none; border: 0; padding: 6px 10px; cursor: pointer; color: var(--muted); text-decoration: none; }
+  .seg a:hover { color: var(--ink); }
+  .seg a[aria-current="page"] { background: var(--ink); color: var(--bg); }
   .theme { border: 1px solid var(--line); border-radius: 999px; width: 32px; padding: 0; display: grid; place-items: center; }
   .theme span { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); transition: transform .5s var(--ease); }
   :root[data-theme="light"] .theme span { transform: rotate(180deg); }
@@ -392,16 +395,16 @@
     <a class="mark" href="#top" aria-label="Anton Yurash">AY</a>
     <nav class="nav" aria-label="Sections">
       <span class="pill" aria-hidden="true"></span>
-      <a href="#business"><span lang="en">Business</span><span lang="uk">Бізнес</span></a>
-      <a href="#skills"><span lang="en">Skills &amp; stack</span><span lang="uk">Скіли і стек</span></a>
-      <a href="#education"><span lang="en">Education &amp; research</span><span lang="uk">Освіта і наука</span></a>
-      <a href="#contact"><span lang="en">Links</span><span lang="uk">Контакти</span></a>
+      <a href="#business"><span lang="en">Business</span></a>
+      <a href="#skills"><span lang="en">Skills &amp; stack</span></a>
+      <a href="#education"><span lang="en">Education &amp; research</span></a>
+      <a href="#contact"><span lang="en">Links</span></a>
     </nav>
     <div class="tools">
-      <div class="seg" role="group" aria-label="Language">
-        <button type="button" data-set="en" aria-pressed="true">EN</button>
-        <button type="button" data-set="uk" aria-pressed="false">UA</button>
-      </div>
+      <nav class="seg" aria-label="Language">
+        <a href="/" hreflang="en" aria-current="page">EN</a>
+        <a href="/uk/" hreflang="uk">UA</a>
+      </nav>
       <button type="button" class="theme" aria-label="Invert colours / Інвертувати кольори"><span></span></button>
     </div>
   </div>
@@ -416,54 +419,54 @@
         <div>
           <p class="mono">
             <span lang="en">Entrepreneur / engineer / researcher - Kyiv, Ukraine</span>
-            <span lang="uk">Підприємець / інженер / дослідник - Київ, Україна</span>
+            
           </p>
           <h1>
             <span lang="en" class="split"><span class="ln">Anton</span> <span class="ln">Yurash</span></span>
-            <span lang="uk" class="split"><span class="ln">Антон</span> <span class="ln">Юраш</span></span>
+            
           </h1>
           <p class="lede" lang="en">Founder and CEO of Momentum Squads. I build software products and the teams behind them, and create engineering solutions where machine learning meets classical engineering.</p>
-          <p class="lede" lang="uk">Засновник і CEO Momentum Squads. Будую IT-продукти та команди, які їх роблять, і створюю інженерні рішення на стику машинного навчання та класичної інженерії.</p>
+          
         </div>
         <div>
           <button type="button" class="photo" aria-pressed="false" aria-label="Photo of Anton Yurash. Toggle colour.">
-            <img class="g" src="img/anton.jpg" alt="Anton Yurash" width="720" height="900">
-            <img class="c" src="img/anton.jpg" alt="" width="720" height="900" aria-hidden="true">
+            <img class="g" src="/img/anton.jpg" alt="Anton Yurash" width="720" height="900">
+            <img class="c" src="/img/anton.jpg" alt="" width="720" height="900" aria-hidden="true">
           </button>
           <p class="mono photo-hint">
             <span lang="en">Hover or tap for colour</span>
-            <span lang="uk">Наведіть або торкніться - буде колір</span>
+            
           </p>
         </div>
       </div>
 
       <nav class="paths" aria-label="Quick paths">
         <a href="#business">
-          <span class="mono"><span lang="en">Got a product to build</span><span lang="uk">Є продукт, який треба зробити</span></span>
-          <strong><span lang="en">Business and clients</span><span lang="uk">Бізнес і клієнти</span></strong>
+          <span class="mono"><span lang="en">Got a product to build</span></span>
+          <strong><span lang="en">Business and clients</span></strong>
         </a>
         <a href="#skills">
-          <span class="mono"><span lang="en">Checking experience</span><span lang="uk">Оцінюєте досвід</span></span>
-          <strong><span lang="en">Skills and stack</span><span lang="uk">Скіли і стек</span></strong>
+          <span class="mono"><span lang="en">Checking experience</span></span>
+          <strong><span lang="en">Skills and stack</span></strong>
         </a>
         <a href="#education">
-          <span class="mono"><span lang="en">Here for the R&amp;D</span><span lang="uk">Цікавить R&amp;D</span></span>
-          <strong><span lang="en">Education and research</span><span lang="uk">Освіта і наука</span></strong>
+          <span class="mono"><span lang="en">Here for the R&amp;D</span></span>
+          <strong><span lang="en">Education and research</span></strong>
         </a>
         <a href="#contact">
-          <span class="mono"><span lang="en">Straight to the point</span><span lang="uk">Одразу до справи</span></span>
-          <strong><span lang="en">Get in touch</span><span lang="uk">Написати мені</span></strong>
+          <span class="mono"><span lang="en">Straight to the point</span></span>
+          <strong><span lang="en">Get in touch</span></strong>
         </a>
       </nav>
 
       <div class="stats">
         <div data-reveal>
           <b class="count" data-to="8">8</b>
-          <span class="mono"><span lang="en">years running an IT company as CEO</span><span lang="uk">років керую IT-компанією як CEO</span></span>
+          <span class="mono"><span lang="en">years running an IT company as CEO</span></span>
         </div>
         <div data-reveal style="--d:1">
           <b class="count" data-to="100" data-suffix="+">100+</b>
-          <span class="mono"><span lang="en">projects shipped to production with my hands on them</span><span lang="uk">проєктів дійшли до продакшн-релізу з моєю участю</span></span>
+          <span class="mono"><span lang="en">projects shipped to production with my hands on them</span></span>
         </div>
       </div>
     </div>
@@ -473,15 +476,15 @@
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
         <span class="num">01</span>
-        <h2><span lang="en" class="sx">Business</span><span lang="uk" class="sx">Бізнес</span></h2>
+        <h2><span lang="en" class="sx">Business</span></h2>
       </div>
       <div>
         <article class="venture" data-reveal>
           <h3><a href="https://momentumsquads.com/" rel="me noopener">Momentum Squads</a></h3>
-          <span class="role"><span lang="en">Founder &amp; CEO</span><span lang="uk">Засновник і CEO</span></span>
+          <span class="role"><span lang="en">Founder &amp; CEO</span></span>
           <div class="body">
             <p lang="en">A software development company: web platforms, chatbots, AI solutions and applied systems for clients. I lead projects from estimate to release, and we use AI tools in development to shorten engineering cycles.</p>
-            <p lang="uk">IT-компанія: вебплатформи, чат-боти, AI-рішення та прикладні системи для клієнтів. Веду проєкти від оцінки до релізу, а AI-інструменти в розробці скорочують нам інженерні цикли.</p>
+            
           </div>
           <div class="marquee" aria-label="Clients">
             <div class="track" lang="en">
@@ -490,30 +493,25 @@
               <ul aria-hidden="true"><li>Škoda</li><li>Hyundai</li><li>MAUDAU</li><li>ELIT</li><li>Spacefood</li></ul>
               <ul aria-hidden="true"><li>Škoda</li><li>Hyundai</li><li>MAUDAU</li><li>ELIT</li><li>Spacefood</li></ul>
             </div>
-            <div class="track" lang="uk">
-              <ul><li>Škoda</li><li>Hyundai</li><li>MAUDAU</li><li>ELIT</li><li>КОЛО</li><li>Spacefood</li><li>ТОМ</li></ul>
-              <ul aria-hidden="true"><li>Škoda</li><li>Hyundai</li><li>MAUDAU</li><li>ELIT</li><li>КОЛО</li><li>Spacefood</li><li>ТОМ</li></ul>
-              <ul aria-hidden="true"><li>Škoda</li><li>Hyundai</li><li>MAUDAU</li><li>ELIT</li><li>КОЛО</li><li>Spacefood</li><li>ТОМ</li></ul>
-              <ul aria-hidden="true"><li>Škoda</li><li>Hyundai</li><li>MAUDAU</li><li>ELIT</li><li>КОЛО</li><li>Spacefood</li><li>ТОМ</li></ul>
-            </div>
+            
           </div>
         </article>
 
         <article class="venture" data-reveal style="--d:1">
           <h3><a href="https://retreefy.com/" rel="noopener">retreefy</a></h3>
-          <span class="role"><span lang="en">Founder</span><span lang="uk">Засновник</span></span>
+          <span class="role"><span lang="en">Founder</span></span>
           <div class="body">
             <p lang="en">A SaaS platform for life management and retrospectives. I took it from the first UX sketches and beta releases to payments and launch in other countries.</p>
-            <p lang="uk">SaaS-платформа для управління життям і ретроспектив. Провів продукт від перших UX-ескізів і бета-релізів до платежів і виходу на ринки інших країн.</p>
+            
           </div>
         </article>
 
         <article class="venture" data-reveal style="--d:2">
           <h3><a href="https://felen.io/" rel="noopener">Felen.io</a></h3>
-          <span class="role"><span lang="en">Co-founder, CTO</span><span lang="uk">Співзасновник, технічний директор</span></span>
+          <span class="role"><span lang="en">Co-founder, CTO</span></span>
           <div class="body">
             <p lang="en">A content monetization platform: subscriptions, donations and merch sales. I am a co-author of the whole product, from the idea and business model to the architecture and code. It runs in production, makes sales and has been sold as a white-label solution.</p>
-            <p lang="uk">Платформа монетизації контенту: підписки, донати і продаж мерчу. Я співавтор усього продукту, від ідеї та бізнес-моделі до архітектури й коду. Продукт працює в продакшні, продається і вже мав продажі як white-label рішення.</p>
+            
           </div>
         </article>
       </div>
@@ -524,119 +522,119 @@
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
         <span class="num">02</span>
-        <h2><span lang="en" class="sx">Skills &amp; stack</span><span lang="uk" class="sx">Скіли і стек</span></h2>
+        <h2><span lang="en" class="sx">Skills &amp; stack</span></h2>
       </div>
       <div data-reveal>
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tab-mgmt" aria-controls="panel-mgmt" aria-selected="true">
-            <span class="mono"><span lang="en">8 years as CEO</span><span lang="uk">8 років як CEO</span></span>
-            <strong><span lang="en">Business</span><span lang="uk">Бізнес</span></strong>
+            <span class="mono"><span lang="en">8 years as CEO</span></span>
+            <strong><span lang="en">Business</span></strong>
           </button>
           <button type="button" role="tab" id="tab-eng" aria-controls="panel-eng" aria-selected="false" tabindex="-1">
-            <span class="mono"><span lang="en">Hands-on</span><span lang="uk">Руками</span></span>
-            <strong><span lang="en">Engineering</span><span lang="uk">Інженерія</span></strong>
+            <span class="mono"><span lang="en">Hands-on</span></span>
+            <strong><span lang="en">Engineering</span></strong>
           </button>
           <button type="button" role="tab" id="tab-stack" aria-controls="panel-stack" aria-selected="false" tabindex="-1">
-            <span class="mono"><span lang="en">Tools</span><span lang="uk">Інструменти</span></span>
-            <strong><span lang="en">Stack</span><span lang="uk">Стек</span></strong>
+            <span class="mono"><span lang="en">Tools</span></span>
+            <strong><span lang="en">Stack</span></strong>
           </button>
         </div>
         <div class="panel skills" role="tabpanel" id="panel-mgmt" aria-labelledby="tab-mgmt">
           <div class="skill">
             <i>01</i>
-            <h4><span lang="en">Building a company</span><span lang="uk">Побудова компанії</span></h4>
+            <h4><span lang="en">Building a company</span></h4>
             <p lang="en">Founded an IT company and have run it for 8 years: positioning, services, processes, what to launch and what to shut down.</p>
-            <p lang="uk">Заснував IT-компанію і 8 років нею керую: позиціонування, послуги, процеси, що запускати, а що закривати.</p>
+            
           </div>
           <div class="skill">
             <i>02</i>
-            <h4><span lang="en">Sales and negotiations</span><span lang="uk">Продажі та переговори</span></h4>
+            <h4><span lang="en">Sales and negotiations</span></h4>
             <p lang="en">B2B sales to corporate clients in automotive, retail and manufacturing, from the first call to a signed contract.</p>
-            <p lang="uk">B2B-продажі корпоративним клієнтам з автопрому, ритейлу та виробництва, від першого дзвінка до підписаного договору.</p>
+            
           </div>
           <div class="skill">
             <i>03</i>
-            <h4><span lang="en">Teams and hiring</span><span lang="uk">Команди і найм</span></h4>
+            <h4><span lang="en">Teams and hiring</span></h4>
             <p lang="en">Hiring, assembling project squads, working with contractors, delegating.</p>
-            <p lang="uk">Найм, збирання проєктних команд, робота з підрядниками, делегування.</p>
+            
           </div>
           <div class="skill">
             <i>04</i>
-            <h4><span lang="en">Delivery</span><span lang="uk">Управління проєктами</span></h4>
+            <h4><span lang="en">Delivery</span></h4>
             <p lang="en">Client projects from estimate to release: scope, deadlines, budget, risks.</p>
-            <p lang="uk">Клієнтські проєкти від оцінки до релізу: обсяг, терміни, бюджет, ризики.</p>
+            
           </div>
           <div class="skill">
             <i>05</i>
-            <h4><span lang="en">Finance and operations</span><span lang="uk">Фінанси та операційка</span></h4>
+            <h4><span lang="en">Finance and operations</span></h4>
             <p lang="en">Pricing, P&amp;L and cash flow, contracts, legal and admin.</p>
-            <p lang="uk">Ціноутворення, P&amp;L і cash flow, договори, юридичні та адміністративні питання.</p>
+            
           </div>
           <div class="skill">
             <i>06</i>
-            <h4><span lang="en">Product</span><span lang="uk">Продукт</span></h4>
+            <h4><span lang="en">Product</span></h4>
             <p lang="en">Own SaaS products from zero to market: UX, monetization, payments, launch abroad, white-label sales.</p>
-            <p lang="uk">Власні SaaS-продукти з нуля до ринку: UX, монетизація, платежі, вихід за кордон, продажі під white-label.</p>
+            
           </div>
         </div>
         <div class="panel skills" role="tabpanel" id="panel-eng" aria-labelledby="tab-eng" hidden>
           <div class="skill">
             <i>01</i>
-            <h4><span lang="en">Architecture</span><span lang="uk">Архітектура</span></h4>
+            <h4><span lang="en">Architecture</span></h4>
             <p lang="en">System design for web platforms, bots and SaaS, technology choices, release process.</p>
-            <p lang="uk">Проєктування вебплатформ, ботів і SaaS, вибір технологій, релізний процес.</p>
+            
           </div>
           <div class="skill">
             <i>02</i>
-            <h4><span lang="en">Real-time control and embedded</span><span lang="uk">Керування в реальному часі та embedded</span></h4>
+            <h4><span lang="en">Real-time control and embedded</span></h4>
             <p lang="en">Control algorithms for autonomous and active mechanical platforms: sensors, motor controllers, microcontrollers.</p>
-            <p lang="uk">Алгоритми керування для автономних і активних механічних платформ: датчики, контролери моторів, мікроконтролери.</p>
+            
           </div>
           <div class="skill">
             <i>03</i>
-            <h4><span lang="en">AI and computer vision</span><span lang="uk">ШІ та комп'ютерний зір</span></h4>
+            <h4><span lang="en">AI and computer vision</span></h4>
             <p lang="en">LLMs inside products, RAG, training and deploying computer vision models.</p>
-            <p lang="uk">LLM всередині продуктів, RAG, навчання та запуск моделей комп'ютерного зору.</p>
+            
           </div>
           <div class="skill">
             <i>04</i>
-            <h4><span lang="en">AI-assisted development</span><span lang="uk">Розробка з AI-інструментами</span></h4>
+            <h4><span lang="en">AI-assisted development</span></h4>
             <p lang="en">AI tools in the team's daily engineering work to ship faster without losing quality.</p>
-            <p lang="uk">AI-інструменти у щоденній роботі команди, щоб релізити швидше без втрати якості.</p>
+            
           </div>
         </div>
         <div class="panel" role="tabpanel" id="panel-stack" aria-labelledby="tab-stack" hidden>
           <dl class="rows stack">
             <div>
-              <dt><span lang="en">Languages</span><span lang="uk">Мови</span></dt>
+              <dt><span lang="en">Languages</span></dt>
               <dd><ul class="chips" data-chips><li>Python</li><li>C++</li><li>C</li><li>JavaScript</li><li>TypeScript</li><li>PHP</li><li>SQL</li><li>Bash</li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">Backend</span><span lang="uk">Бекенд</span></dt>
+              <dt><span lang="en">Backend</span></dt>
               <dd><ul class="chips" data-chips><li>Django</li><li>Flask</li><li>aiohttp</li><li>SQLAlchemy</li><li>Gunicorn</li><li>uWSGI</li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">Data</span><span lang="uk">Дані</span></dt>
+              <dt><span lang="en">Data</span></dt>
               <dd><ul class="chips" data-chips><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">Web and mobile</span><span lang="uk">Веб і мобайл</span></dt>
+              <dt><span lang="en">Web and mobile</span></dt>
               <dd><ul class="chips" data-chips><li>React</li><li>React Native</li><li>Expo</li><li>Tailwind CSS</li><li>iOS</li><li>Android</li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">Bots and integrations</span><span lang="uk">Боти та інтеграції</span></dt>
-              <dd><ul class="chips" data-chips><li>Telegram Bot API</li><li>Telethon</li><li>LiqPay</li><li><span lang="en">Payment gateways</span><span lang="uk">Платіжні шлюзи</span></li></ul></dd>
+              <dt><span lang="en">Bots and integrations</span></dt>
+              <dd><ul class="chips" data-chips><li>Telegram Bot API</li><li>Telethon</li><li>LiqPay</li><li><span lang="en">Payment gateways</span></li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">AI and vision</span><span lang="uk">ШІ та зір</span></dt>
+              <dt><span lang="en">AI and vision</span></dt>
               <dd><ul class="chips" data-chips><li>LLM</li><li>RAG</li><li>YOLO</li><li>Ultralytics</li><li>OpenCV</li><li>NumPy</li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">Embedded</span><span lang="uk">Embedded</span></dt>
+              <dt><span lang="en">Embedded</span></dt>
               <dd><ul class="chips" data-chips><li>ESP32</li><li>Arduino</li></ul></dd>
             </div>
             <div>
-              <dt><span lang="en">Infrastructure</span><span lang="uk">Інфраструктура</span></dt>
+              <dt><span lang="en">Infrastructure</span></dt>
               <dd><ul class="chips" data-chips><li>Docker</li><li>Docker Compose</li><li>Linux</li><li>Nginx</li><li>Bitbucket Pipelines</li><li>Sentry</li></ul></dd>
             </div>
           </dl>
@@ -649,61 +647,61 @@
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
         <span class="num">03</span>
-        <h2><span lang="en" class="sx">Education &amp; research</span><span lang="uk" class="sx">Освіта і наука</span></h2>
+        <h2><span lang="en" class="sx">Education &amp; research</span></h2>
       </div>
       <div>
-        <p class="mono sub" data-reveal><span lang="en">Education</span><span lang="uk">Освіта</span></p>
+        <p class="mono sub" data-reveal><span lang="en">Education</span></p>
         <dl class="rows">
           <div data-reveal>
-            <dt><span lang="en">PhD studies, now</span><span lang="uk">Аспірантура, зараз</span></dt>
+            <dt><span lang="en">PhD studies, now</span></dt>
             <dd>
               <span lang="en">Industrial Machinery Engineering<small>Institute of Mechanics and Automation of Agro-Industrial Production, NAAS of Ukraine.</small></span>
-              <span lang="uk">Галузеве машинобудування<small>Інститут механіки та автоматики агропромислового виробництва НААН.</small></span>
+              
             </dd>
           </div>
           <div data-reveal style="--d:1">
-            <dt><span lang="en">Master's degree</span><span lang="uk">Магістр</span></dt>
+            <dt><span lang="en">Master's degree</span></dt>
             <dd>
               <span lang="en">Information Systems and Technologies<small>Igor Sikorsky Kyiv Polytechnic Institute. Specialization: artificial intelligence and robotics.</small></span>
-              <span lang="uk">Інформаційні системи та технології<small>КПІ ім. Ігоря Сікорського. Спеціалізація: штучний інтелект і робототехніка.</small></span>
+              
             </dd>
           </div>
           <div data-reveal style="--d:2">
-            <dt><span lang="en">Bachelor's degree</span><span lang="uk">Бакалавр</span></dt>
+            <dt><span lang="en">Bachelor's degree</span></dt>
             <dd>
               <span lang="en">Systems Engineering and Computer-Integrated Systems<small>Igor Sikorsky Kyiv Polytechnic Institute.</small></span>
-              <span lang="uk">Системна інженерія та комп'ютерно-інтегровані системи<small>КПІ ім. Ігоря Сікорського.</small></span>
+              
             </dd>
           </div>
           <div data-reveal style="--d:3">
-            <dt><span lang="en">School</span><span lang="uk">Школа</span></dt>
-            <dd><span lang="en">Polytechnic Lyceum of NTUU "KPI"</span><span lang="uk">Політехнічний ліцей НТУУ «КПІ»</span></dd>
+            <dt><span lang="en">School</span></dt>
+            <dd><span lang="en">Polytechnic Lyceum of NTUU "KPI"</span></dd>
           </div>
         </dl>
 
         <div class="fold" id="research">
           <button type="button" class="fold-btn" aria-expanded="false" aria-controls="research-body">
-            <span class="mono"><span lang="en">Research - for the curious</span><span lang="uk">Наука - кому цікаво</span></span>
-            <strong><span lang="en">Control system for an active trailer</span><span lang="uk">Система керування активним причепом</span></strong>
+            <span class="mono"><span lang="en">Research - for the curious</span></span>
+            <strong><span lang="en">Control system for an active trailer</span></strong>
             <span class="plus" aria-hidden="true"></span>
           </button>
           <div class="fold-body" id="research-body"><div class="fold-inner">
         <p class="thesis" lang="en" data-reveal>I build the control system for an active trailer: a trailer with its own electric drive. It works with the tractor and helps it, or drives on its own from a remote control.</p>
-        <p class="thesis" lang="uk" data-reveal>Розробляю систему керування активним причепом: причепом із власним електроприводом. Він працює разом із трактором і допомагає йому або їде сам, з пульта.</p>
+        
 
         <figure class="rig" data-reveal>
           <div class="modes">
             <button type="button" class="mode" data-mode="tandem" aria-pressed="true">
-              <span class="mono"><span lang="en">Mode 01</span><span lang="uk">Режим 01</span></span>
-              <strong><span lang="en">With the tractor</span><span lang="uk">Разом із трактором</span></strong>
+              <span class="mono"><span lang="en">Mode 01</span></span>
+              <strong><span lang="en">With the tractor</span></strong>
               <span class="d" lang="en">The trailer is not dead weight on a hitch. Its own drive adds traction, helps the tractor and keeps the whole unit stable.</span>
-              <span class="d" lang="uk">Причіп не висить мертвим вантажем на зчіпці. Власний привід додає тягу, допомагає трактору і стабілізує рух усього агрегату.</span>
+              
             </button>
             <button type="button" class="mode" data-mode="solo" aria-pressed="false">
-              <span class="mono"><span lang="en">Mode 02</span><span lang="uk">Режим 02</span></span>
-              <strong><span lang="en">On its own</span><span lang="uk">Автономно</span></strong>
+              <span class="mono"><span lang="en">Mode 02</span></span>
+              <strong><span lang="en">On its own</span></strong>
               <span class="d" lang="en">Unhitched, the trailer becomes a self-propelled platform. The operator drives it from a remote control.</span>
-              <span class="d" lang="uk">Без трактора причіп стає самохідною платформою. Оператор керує ним з пульта.</span>
+              
             </button>
           </div>
           <svg viewBox="0 0 600 250" role="img" aria-label="Schematic: an active trailer driving with a tractor, then on its own under remote control">
@@ -738,24 +736,24 @@
 
         <ul class="points">
           <li data-reveal>
-            <strong><span lang="en">THESIS TOPIC</span><span lang="uk">ТЕМА ДИСЕРТАЦІЇ</span></strong>
+            <strong><span lang="en">THESIS TOPIC</span></strong>
             <span lang="en">Motion stabilization of a tractor unit with an active trailer: an autonomous control system and an active electric drive for the trailed platform.</span>
-            <span lang="uk">Система стабілізації руху машинно-тракторного агрегату з активним причепом: автономна система керування й активний електропривід причіпної платформи.</span>
+            
           </li>
           <li data-reveal>
-            <strong><span lang="en">WHERE</span><span lang="uk">ДЕ</span></strong>
+            <strong><span lang="en">WHERE</span></strong>
             <span lang="en">Institute of Mechanics and Automation of Agro-Industrial Production, NAAS of Ukraine.</span>
-            <span lang="uk">Інститут механіки та автоматики агропромислового виробництва НААН.</span>
+            
           </li>
           <li data-reveal>
-            <strong><span lang="en">HARDWARE AND CODE</span><span lang="uk">ЗАЛІЗО І КОД</span></strong>
+            <strong><span lang="en">HARDWARE AND CODE</span></strong>
             <span lang="en">Real-time control algorithms in C++ on ESP32-based hardware: sensors, motor controllers, onboard computers. Both modes run on one platform.</span>
-            <span lang="uk">Алгоритми керування в реальному часі на C++ для апаратної частини на базі ESP32: датчики, контролери моторів, бортові комп'ютери. Обидва режими працюють на одній платформі.</span>
+            
           </li>
           <li data-reveal>
-            <strong><span lang="en">OUTPUT</span><span lang="uk">РЕЗУЛЬТАТИ</span></strong>
+            <strong><span lang="en">OUTPUT</span></strong>
             <span lang="en">Publications and talks at scientific conferences.</span>
-            <span lang="uk">Публікації та виступи на наукових конференціях.</span>
+            
           </li>
         </ul>
           </div></div>
@@ -768,20 +766,20 @@
 <footer id="contact">
   <div class="wrap">
     <p class="contact" lang="en" data-reveal>Have a project or a research idea? Write to me.</p>
-    <p class="contact" lang="uk" data-reveal>Є проєкт чи наукова ідея? Напишіть мені.</p>
+    
     <!-- EN order: Facebook, Instagram, company, then the rest. UA order: Telegram, Instagram, Facebook, company, then the rest. -->
     <ul class="links">
-      <li style="--en:1; --uk:3"><a href="https://www.facebook.com/anton.yurash" rel="me noopener"><span class="mono"><span lang="en">Personal</span><span lang="uk">Особисте</span></span><b>Facebook</b><span class="go">↗</span></a></li>
-      <li style="--en:2; --uk:2"><a href="https://www.instagram.com/anton_yurash" rel="me noopener"><span class="mono"><span lang="en">Life</span><span lang="uk">Життя</span></span><b>Instagram</b><span class="go">↗</span></a></li>
-      <li style="--en:3; --uk:4"><a href="https://momentumsquads.com/" rel="me noopener"><span class="mono"><span lang="en">Company</span><span lang="uk">Компанія</span></span><b>Momentum Squads</b><span class="go">↗</span></a></li>
-      <li style="--en:4; --uk:1"><a href="https://t.me/YouRASH" rel="me noopener"><span class="mono"><span lang="en">Direct messages</span><span lang="uk">Найшвидше</span></span><b>Telegram</b><span class="go">↗</span></a></li>
-      <li style="--en:5; --uk:5"><a href="https://www.linkedin.com/in/anton-yurash-5399a8123/" rel="me noopener"><span class="mono"><span lang="en">Work</span><span lang="uk">Робота</span></span><b>LinkedIn</b><span class="go">↗</span></a></li>
-      <li style="--en:6; --uk:6"><a href="https://t.me/yourash_channel" rel="me noopener"><span class="mono"><span lang="en">Blog</span><span lang="uk">Блог</span></span><b><span lang="en">Telegram channel</span><span lang="uk">Telegram-канал</span></b><span class="go">↗</span></a></li>
-      <li style="--en:7; --uk:7"><a href="https://youtube.com/@tohasauto" rel="me noopener"><span class="mono"><span lang="en">Cars</span><span lang="uk">Авто</span></span><b>YouTube</b><span class="go">↗</span></a></li>
+      <li style="--en:1; --uk:3"><a href="https://www.facebook.com/anton.yurash" rel="me noopener"><span class="mono"><span lang="en">Personal</span></span><b>Facebook</b><span class="go">↗</span></a></li>
+      <li style="--en:2; --uk:2"><a href="https://www.instagram.com/anton_yurash" rel="me noopener"><span class="mono"><span lang="en">Life</span></span><b>Instagram</b><span class="go">↗</span></a></li>
+      <li style="--en:3; --uk:4"><a href="https://momentumsquads.com/" rel="me noopener"><span class="mono"><span lang="en">Company</span></span><b>Momentum Squads</b><span class="go">↗</span></a></li>
+      <li style="--en:4; --uk:1"><a href="https://t.me/YouRASH" rel="me noopener"><span class="mono"><span lang="en">Direct messages</span></span><b>Telegram</b><span class="go">↗</span></a></li>
+      <li style="--en:5; --uk:5"><a href="https://www.linkedin.com/in/anton-yurash-5399a8123/" rel="me noopener"><span class="mono"><span lang="en">Work</span></span><b>LinkedIn</b><span class="go">↗</span></a></li>
+      <li style="--en:6; --uk:6"><a href="https://t.me/yourash_channel" rel="me noopener"><span class="mono"><span lang="en">Blog</span></span><b><span lang="en">Telegram channel</span></b><span class="go">↗</span></a></li>
+      <li style="--en:7; --uk:7"><a href="https://youtube.com/@tohasauto" rel="me noopener"><span class="mono"><span lang="en">Cars</span></span><b>YouTube</b><span class="go">↗</span></a></li>
     </ul>
     <p class="fine mono">
-      <span>© <span id="y">2026</span> <span lang="en">Anton Yurash</span><span lang="uk">Антон Юраш</span></span>
-      <span><span lang="en">Kyiv, Ukraine</span><span lang="uk">Київ, Україна</span></span>
+      <span>© <span id="y">2026</span> <span lang="en">Anton Yurash</span></span>
+      <span><span lang="en">Kyiv, Ukraine</span></span>
     </p>
   </div>
 </footer>
@@ -863,19 +861,6 @@
     requestAnimationFrame(function () { ticking = false; onScroll(); });
   }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
-
-  /* ---- language ---- */
-  var langButtons = $$('.seg button');
-  function setLang(lang, save) {
-    root.dataset.lang = lang; root.lang = lang;
-    langButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
-    document.title = lang === 'uk' ? 'Антон Юраш - підприємець, інженер, дослідник' : 'Anton Yurash (Антон Юраш) - entrepreneur, engineer, researcher';
-    if (save) { try { localStorage.setItem('lang', lang); } catch (e) {} }
-    movePill();
-    if (window.__field) window.__field();
-  }
-  setLang(root.dataset.lang, false);
-  langButtons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set, true); }); });
 
   /* ---- theme: follows the browser, the switch overrides it for this tab ---- */
   var ink = inkColor(), overridden = false;
