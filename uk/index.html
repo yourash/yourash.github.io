@@ -205,6 +205,8 @@
   .role { font: 400 13px var(--mono); color: var(--muted); align-self: center; text-align: right; }
   .venture .body { grid-column: 1 / -1; max-width: 40em; color: var(--muted); }
   .venture .body p:last-child { margin-bottom: 0; }
+  .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .facts li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
 
   .marquee { grid-column: 1 / -1; overflow: hidden; margin-top: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .marquee .track { display: flex; width: max-content; animation: slide 30s linear infinite; }
@@ -396,8 +398,10 @@
     <nav class="nav" aria-label="Sections">
       <span class="pill" aria-hidden="true"></span>
       <a href="#business"><span lang="uk">Бізнес</span></a>
+      <a href="#products"><span lang="uk">Продукти</span></a>
       <a href="#skills"><span lang="uk">Скіли і стек</span></a>
       <a href="#education"><span lang="uk">Освіта і наука</span></a>
+      <a href="#life"><span lang="uk">Поза роботою</span></a>
       <a href="#contact"><span lang="uk">Контакти</span></a>
     </nav>
     <div class="tools">
@@ -497,22 +501,42 @@
           </div>
         </article>
 
-        <article class="venture" data-reveal style="--d:1">
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap sec">
+      <div class="sec-head" data-reveal>
+        <span class="num">02</span>
+        <h2><span lang="uk" class="sx">Продукти</span></h2>
+      </div>
+      <div>
+        <article class="venture" data-reveal>
           <h3><a href="https://retreefy.com/" rel="noopener">retreefy</a></h3>
           <span class="role"><span lang="uk">Засновник</span></span>
           <div class="body">
             
-            <p lang="uk">SaaS-платформа для управління життям і ретроспектив. Провів продукт від перших UX-ескізів і бета-релізів до платежів і виходу на ринки інших країн.</p>
+            <p lang="uk">Інструмент для звичок і рефлексії: маленькі щоденні кроки в усіх сферах життя і щотижневий огляд. Зробив разом із психологинею, що спеціалізується на зміні поведінки, і провів продукт від перших UX-ескізів і бета-релізів до платежів і виходу на ринки інших країн.</p>
           </div>
+          <ul class="facts mono">
+            <li><span lang="uk">Працює</span></li>
+            <li><span lang="uk">Платні тарифи</span></li>
+          </ul>
         </article>
 
-        <article class="venture" data-reveal style="--d:2">
+        <article class="venture" data-reveal style="--d:1">
           <h3><a href="https://felen.io/" rel="noopener">Felen.io</a></h3>
           <span class="role"><span lang="uk">Співзасновник, технічний директор</span></span>
           <div class="body">
             
-            <p lang="uk">Платформа монетизації контенту: підписки, донати і продаж мерчу. Я співавтор усього продукту, від ідеї та бізнес-моделі до архітектури й коду. Продукт працює в продакшні, продається і вже мав продажі як white-label рішення.</p>
+            <p lang="uk">Платформа монетизації контенту: підписки, донати і продаж мерчу. Я співавтор усього продукту, від ідеї та бізнес-моделі до архітектури й коду.</p>
           </div>
+          <ul class="facts mono">
+            <li><span lang="uk">У продакшні</span></li>
+            <li><span lang="uk">Прямі продажі</span></li>
+            <li><span lang="uk">Продаж як white label</span></li>
+          </ul>
         </article>
       </div>
     </div>
@@ -521,7 +545,7 @@
   <section id="skills">
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
-        <span class="num">02</span>
+        <span class="num">03</span>
         <h2><span lang="uk" class="sx">Скіли і стек</span></h2>
       </div>
       <div data-reveal>
@@ -646,7 +670,7 @@
   <section id="education">
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
-        <span class="num">03</span>
+        <span class="num">04</span>
         <h2><span lang="uk" class="sx">Освіта і наука</span></h2>
       </div>
       <div>
@@ -761,12 +785,36 @@
       </div>
     </div>
   </section>
+
+  <section id="life">
+    <div class="wrap sec">
+      <div class="sec-head" data-reveal>
+        <span class="num">05</span>
+        <h2><span lang="uk" class="sx">Поза роботою</span></h2>
+      </div>
+      <div>
+        <article class="venture" data-reveal>
+          <h3><a href="https://youtube.com/@tohasauto" rel="me noopener">Tohas Auto</a></h3>
+          <span class="role"><span lang="uk">YouTube, автор</span></span>
+          <div class="body">
+            
+            <p lang="uk">Машини й автоспорт. Відновлюю класичні BMW (E28, E46), їжджу трек-дні та сім-рейсинг і розповідаю про це на своєму каналі.</p>
+          </div>
+          <ul class="facts mono">
+            <li><span lang="uk">2 тис. підписників</span></li>
+            <li><span lang="uk">2,3 млн переглядів</span></li>
+            <li><span lang="uk">150 відео</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
     
-    <p class="contact" lang="uk" data-reveal>Є проєкт чи наукова ідея? Напишіть мені.</p>
+    <p class="contact" lang="uk" data-reveal>Є ідея для проєкту чи просто цікавить нетворкінг? Напишіть мені.</p>
     <!-- EN order: Facebook, Instagram, company, then the rest. UA order: Telegram, Instagram, Facebook, company, then the rest. -->
     <ul class="links">
       <li style="--en:1; --uk:3"><a href="https://www.facebook.com/anton.yurash" rel="me noopener"><span class="mono"><span lang="uk">Особисте</span></span><b>Facebook</b><span class="go">↗</span></a></li>

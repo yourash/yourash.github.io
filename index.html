@@ -205,6 +205,8 @@
   .role { font: 400 13px var(--mono); color: var(--muted); align-self: center; text-align: right; }
   .venture .body { grid-column: 1 / -1; max-width: 40em; color: var(--muted); }
   .venture .body p:last-child { margin-bottom: 0; }
+  .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .facts li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
 
   .marquee { grid-column: 1 / -1; overflow: hidden; margin-top: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .marquee .track { display: flex; width: max-content; animation: slide 30s linear infinite; }
@@ -396,8 +398,10 @@
     <nav class="nav" aria-label="Sections">
       <span class="pill" aria-hidden="true"></span>
       <a href="#business"><span lang="en">Business</span></a>
+      <a href="#products"><span lang="en">Products</span></a>
       <a href="#skills"><span lang="en">Skills &amp; stack</span></a>
       <a href="#education"><span lang="en">Education &amp; research</span></a>
+      <a href="#life"><span lang="en">Off the clock</span></a>
       <a href="#contact"><span lang="en">Links</span></a>
     </nav>
     <div class="tools">
@@ -497,22 +501,42 @@
           </div>
         </article>
 
-        <article class="venture" data-reveal style="--d:1">
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap sec">
+      <div class="sec-head" data-reveal>
+        <span class="num">02</span>
+        <h2><span lang="en" class="sx">Products</span></h2>
+      </div>
+      <div>
+        <article class="venture" data-reveal>
           <h3><a href="https://retreefy.com/" rel="noopener">retreefy</a></h3>
           <span class="role"><span lang="en">Founder</span></span>
           <div class="body">
-            <p lang="en">A SaaS platform for life management and retrospectives. I took it from the first UX sketches and beta releases to payments and launch in other countries.</p>
+            <p lang="en">A habit and reflection tool: small daily steps across every part of your life, with a weekly review. I built it with a behavior-change psychologist and took it from the first UX sketches and beta releases to payments and launch in other countries.</p>
             
           </div>
+          <ul class="facts mono">
+            <li><span lang="en">Live</span></li>
+            <li><span lang="en">Paid plans</span></li>
+          </ul>
         </article>
 
-        <article class="venture" data-reveal style="--d:2">
+        <article class="venture" data-reveal style="--d:1">
           <h3><a href="https://felen.io/" rel="noopener">Felen.io</a></h3>
           <span class="role"><span lang="en">Co-founder, CTO</span></span>
           <div class="body">
-            <p lang="en">A content monetization platform: subscriptions, donations and merch sales. I am a co-author of the whole product, from the idea and business model to the architecture and code. It runs in production, makes sales and has been sold as a white-label solution.</p>
+            <p lang="en">A content monetization platform: subscriptions, donations and merch sales. I am a co-author of the whole product, from the idea and business model to the architecture and code.</p>
             
           </div>
+          <ul class="facts mono">
+            <li><span lang="en">In production</span></li>
+            <li><span lang="en">Direct sales</span></li>
+            <li><span lang="en">Sold as white label</span></li>
+          </ul>
         </article>
       </div>
     </div>
@@ -521,7 +545,7 @@
   <section id="skills">
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
-        <span class="num">02</span>
+        <span class="num">03</span>
         <h2><span lang="en" class="sx">Skills &amp; stack</span></h2>
       </div>
       <div data-reveal>
@@ -646,7 +670,7 @@
   <section id="education">
     <div class="wrap sec">
       <div class="sec-head" data-reveal>
-        <span class="num">03</span>
+        <span class="num">04</span>
         <h2><span lang="en" class="sx">Education &amp; research</span></h2>
       </div>
       <div>
@@ -761,11 +785,35 @@
       </div>
     </div>
   </section>
+
+  <section id="life">
+    <div class="wrap sec">
+      <div class="sec-head" data-reveal>
+        <span class="num">05</span>
+        <h2><span lang="en" class="sx">Off the clock</span></h2>
+      </div>
+      <div>
+        <article class="venture" data-reveal>
+          <h3><a href="https://youtube.com/@tohasauto" rel="me noopener">Tohas Auto</a></h3>
+          <span class="role"><span lang="en">YouTube, author</span></span>
+          <div class="body">
+            <p lang="en">Cars and motorsport. I restore classic BMWs (E28, E46), drive track days and sim racing, and talk about it on my channel.</p>
+            
+          </div>
+          <ul class="facts mono">
+            <li><span lang="en">2K subscribers</span></li>
+            <li><span lang="en">2.3M views</span></li>
+            <li><span lang="en">150 videos</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <p class="contact" lang="en" data-reveal>Have a project or a research idea? Write to me.</p>
+    <p class="contact" lang="en" data-reveal>Have a project idea, or just up for networking? Write to me.</p>
     
     <!-- EN order: Facebook, Instagram, company, then the rest. UA order: Telegram, Instagram, Facebook, company, then the rest. -->
     <ul class="links">
