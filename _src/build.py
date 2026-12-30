@@ -26,9 +26,7 @@ PAGES = {
         'url': SITE + '/',
         'locale': 'en_US',
         'title': 'Anton Yurash (Антон Юраш) - entrepreneur, engineer, researcher',
-        'description': 'Anton Yurash (Антон Юраш) - Kyiv-based entrepreneur and engineer. '
-                       'Founder and CEO of Momentum Squads, founder of retreefy, co-founder and CTO '
-                       'of Felen.io, PhD researcher building a control system for an active trailer.',
+        'description': 'Anton Yurash (Антон Юраш) - Kyiv-based entrepreneur and engineer. Founder and CEO of Momentum Squads, founder of retreefy, co-founder and CTO of Felen.io.',
         'og_description': 'Founder and CEO of Momentum Squads, founder of retreefy, co-founder and CTO '
                           'of Felen.io, PhD researcher in active trailer control. Kyiv, Ukraine.',
     },
@@ -37,9 +35,7 @@ PAGES = {
         'url': SITE + '/uk/',
         'locale': 'uk_UA',
         'title': 'Антон Юраш (Anton Yurash) - підприємець, інженер, дослідник',
-        'description': 'Антон Юраш (Anton Yurash) - підприємець та інженер з Києва. '
-                       'Засновник і CEO Momentum Squads, засновник retreefy, співзасновник і технічний '
-                       'директор Felen.io, аспірант, який розробляє систему керування активним причепом.',
+        'description': 'Антон Юраш (Anton Yurash) - підприємець та інженер з Києва. Засновник і CEO Momentum Squads, засновник retreefy, співзасновник і CTO Felen.io.',
         'og_description': 'Засновник і CEO Momentum Squads, засновник retreefy, співзасновник і CTO '
                           'Felen.io, аспірант: система керування активним причепом. Київ, Україна.',
     },
